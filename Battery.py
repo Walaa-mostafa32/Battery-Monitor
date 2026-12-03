@@ -3,10 +3,15 @@ import time
 from winotify import Notification
 
 notified = False 
-#  اللوب هنا هتفضل شغالة باستمرار لحد ما اليوزر يوقفها
+
 while True:
     battery = psutil.sensors_battery()
 
+    # Check if the device has a battery
+    if battery is None:
+        print("No battery detected!")
+        break
+        
     percent = battery.percent
     plugged = battery.power_plugged
 
